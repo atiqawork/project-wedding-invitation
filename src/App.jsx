@@ -332,17 +332,20 @@ function App() {
           <div className="families-grid reveal">
             <div>
               <span>PIHAK MEMPELAI WANITA</span>
-              <p>Rosmadewi, A.Md Farm</p>
-              <p>Hendri Miko</p>
-              <p>Repi, S.T., M.T.</p>
-              <p>Yuni Rusli, S.T.</p>
-              <p>Herik Rusmana <small>(Kakak / Abang)</small></p>
+              <p>Rosmadewi, A.Md Farm / Drs R. Iskandar (Alm) <small>(Kakak / Ipar)</small></p>
+              <p>Hendri Miko <small>(Abang)</small> </p>
+              <p>Repi, S.T., M.T / Kris Utomo Panca Aji, S.T (Alm) <small>(Kakak / Ipar)</small></p>
+              <p>Yuni Rusli, S.T / Adi Parhadi <small>(Kakak / Ipar)</small></p>
+              <p>Herik Rusmana <small>(Adik)</small></p>
             </div>
             <div>
               <span>PIHAK MEMPELAI PRIA</span>
-              <p>Gery / Tia <small>(Adik / Ipar)</small></p>
-              <p>Anto / Siel <small>(Om / Tante)</small></p>
-              <p>Mardiansyah <small>(Paman)</small></p>
+              <p>Geri Destriawan / Mutia Wulandari <small>(Adik / Ipar)</small></p>
+              <p>apt. Yulianto, S.Farm / Mardalena <small>(Om / Tante)</small></p>
+              <p>Mardiansyah <small>(Paman) </small></p>
+              <p>Metty Yeni / Adiman <small>(Tante / Paman) </small></p>
+              <p>Muhardi / Santi <small>(Paman / Tente) </small></p>
+              <p>Marwan <small>(Paman)</small></p>
             </div>
           </div>
         </section>
