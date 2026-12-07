@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #252821;
+  background: #f4efdf;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --green: #174c3b;
+  --green-dark: #10392d;
+  --ivory: #f4efdf;
+  --gold: #d2ad62;
+  --terracotta: #c67d62;
+  --ink: #252821;
+  --muted: #77786d;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --condensed: "Bebas Neue", Impact, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { background: var(--gold); color: var(--green-dark); }
