@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 
 const EVENT_DATE = new Date("2026-12-20T10:00:00+07:00");
-const MAP_URL = "https://maps.app.goo.gl/5v8aPtqBFGUercKQ8";
-const ADDRESS = "Desa Kubang Jaya, Jalan Kesehatan, Gg. Majid Nur Rahman";
+const MAP_URL = "https://maps.app.goo.gl/BfbcM4bAnDxDKuSP8";
+const ADDRESS = "Rumah Mempelai, Desa Kubang Jaya, Jalan Kesehatan, Gg. Majid Nur Rahman";
 
 function Ornament({ className = "" }) {
   return (
@@ -313,7 +313,7 @@ function App() {
           <div className="families-grid reveal">
             <div>
               <span>PIHAK MEMPELAI WANITA</span>
-              <p>Rosmadewi, A.Md</p>
+              <p>Rosmadewi, A.Md Farm</p>
               <p>Hendri Miko</p>
               <p>Repi, S.T., M.T.</p>
               <p>Yuni Rusli, S.T.</p>
