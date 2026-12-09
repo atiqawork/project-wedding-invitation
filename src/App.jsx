@@ -5,9 +5,251 @@ const EVENT_DATE = new Date("2026-12-20T10:00:00+07:00");
 const MAP_URL = "https://maps.app.goo.gl/BfbcM4bAnDxDKuSP8";
 const ADDRESS = "Rumah Mempelai, Desa Kubang Jaya, Jalan Kesehatan, Gg. Majid Nur Rahman";
 const BANK_NAME = "Bank Syariah Indonesia (BSI)";
-const BANK_ACCOUNT = "7123456789";
+const BANK_ACCOUNT = "-----";
 const BANK_HOLDER = "Meli Rusli";
 const QRIS_IMAGE = "/images/qris.png";
+
+
+function GuestLinkGenerator() {
+  const [names, setNames] = useState(() => {
+    return localStorage.getItem("guestNames") || "";
+  });
+  const [guests, setGuests] = useState([]);
+  const [copied, setCopied] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("guestNames", names);
+  }, [names]);
+
+  const generateLinks = () => {
+    const list = names
+      .split("\n")
+      .map((name) => name.trim())
+      .filter(Boolean);
+
+    const uniqueNames = [...new Set(list)];
+
+    const generated = uniqueNames.map((name, index) => {
+      const url = new URL(window.location.origin);
+      url.searchParams.set("to", name);
+
+      return {
+        id: index + 1,
+        name,
+        url: url.toString(),
+      };
+    });
+
+    setGuests(generated);
+    setCopied("");
+  };
+
+  const copyLink = async (url, id) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(String(id));
+    } catch {
+      window.prompt("Salin link berikut:", url);
+    }
+  };
+
+  const copyAllLinks = async () => {
+    const allLinks = guests
+      .map((guest) => `${guest.name}\n${guest.url}`)
+      .join("\n\n");
+
+    try {
+      await navigator.clipboard.writeText(allLinks);
+      setCopied("all");
+    } catch {
+      window.prompt("Salin semua link:", allLinks);
+    }
+  };
+
+  const shareWhatsApp = (guest) => {
+    const message =
+      `Assalamu'alaikum, ${guest.name}.\n\n` +
+      `Dengan penuh kebahagiaan, kami mengundang Anda ` +
+      `untuk menghadiri pernikahan Meli & Sandi.\n\n` +
+      `${guest.url}\n\n` +
+      `Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.`;
+
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(message)}`,
+      "_blank"
+    );
+  };
+
+  const inputStyle = {
+    width: "100%",
+    padding: "14px",
+    border: "1px solid #d2ad62",
+    background: "#fffdf6",
+    color: "#174c3b",
+    font: "14px Arial, sans-serif",
+    boxSizing: "border-box",
+    outline: "none",
+  };
+
+  return (
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#f3eee3",
+        color: "#174c3b",
+        padding: "40px 20px",
+        boxSizing: "border-box",
+        fontFamily: "Arial, sans-serif",
+      }}
+    >
+      <div style={{ maxWidth: "750px", margin: "0 auto" }}>
+        <p style={{ letterSpacing: "3px", fontSize: "11px" }}>
+          MELI & SANDI · WEDDING INVITATION
+        </p>
+
+        <h1 style={{ fontSize: "38px", marginBottom: "8px" }}>
+          Guest Link Generator.
+        </h1>
+
+        <p style={{ color: "#777", lineHeight: 1.6 }}>
+          Buat tautan undangan personal untuk setiap tamu.
+          Masukkan satu nama pada setiap baris.
+        </p>
+
+        <textarea
+          value={names}
+          onChange={(e) => setNames(e.target.value)}
+          placeholder={
+            "Bapak Ahmad\nIbu Siti\nKeluarga Bapak Rahmat\nBapak Andi"
+          }
+          rows={9}
+          style={{
+            ...inputStyle,
+            marginTop: "20px",
+            resize: "vertical",
+            lineHeight: 1.8,
+          }}
+        />
+
+        <button
+          onClick={generateLinks}
+          style={{
+            width: "100%",
+            padding: "15px",
+            marginTop: "12px",
+            background: "#174c3b",
+            color: "#fffdf6",
+            border: "none",
+            cursor: "pointer",
+            letterSpacing: "1px",
+          }}
+        >
+          GENERATE LINK
+        </button>
+
+        {guests.length > 0 && (
+          <div style={{ marginTop: "35px" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "12px",
+                flexWrap: "wrap",
+              }}
+            >
+              <div>
+                <h2 style={{ marginBottom: "5px" }}>
+                  Hasil Generator
+                </h2>
+                <p style={{ fontSize: "13px", color: "#777" }}>
+                  {guests.length} tautan berhasil dibuat.
+                </p>
+              </div>
+
+              <button
+                onClick={copyAllLinks}
+                style={{
+                  padding: "11px 15px",
+                  background: "#d2ad62",
+                  border: "none",
+                  color: "#174c3b",
+                  cursor: "pointer",
+                }}
+              >
+                {copied === "all" ? "TERSALIN!" : "SALIN SEMUA"}
+              </button>
+            </div>
+
+            <div style={{ marginTop: "20px" }}>
+              {guests.map((guest) => (
+                <div
+                  key={guest.id}
+                  style={{
+                    padding: "17px",
+                    marginBottom: "12px",
+                    background: "#fffdf6",
+                    border: "1px solid #e3dac6",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  <strong>{guest.name}</strong>
+
+                  <p
+                    style={{
+                      fontSize: "12px",
+                      color: "#777",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {guest.url}
+                  </p>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "8px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <button
+                      onClick={() => copyLink(guest.url, guest.id)}
+                      style={{
+                        padding: "9px 13px",
+                        background: "#174c3b",
+                        color: "white",
+                        border: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {copied === String(guest.id)
+                        ? "TERSALIN!"
+                        : "SALIN LINK"}
+                    </button>
+
+                    <button
+                      onClick={() => shareWhatsApp(guest)}
+                      style={{
+                        padding: "9px 13px",
+                        background: "#d2ad62",
+                        color: "#174c3b",
+                        border: "none",
+                        cursor: "pointer",
+                      }}
+                    >
+                      WHATSAPP ↗
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
+
 
 function Ornament({ className = "" }) {
   return (
@@ -165,6 +407,14 @@ function App() {
     URL.revokeObjectURL(url);
   };
 
+  const isGenerator =
+    new URLSearchParams(window.location.search)
+      .get("generator") === "1";
+
+  if (isGenerator) {
+    return <GuestLinkGenerator />;
+  }
+
   return (
     <main>
       <audio ref={audioRef} src="/music/wedding-song.mp3" loop preload="none" />
@@ -209,7 +459,7 @@ function App() {
             <p className="eyebrow">THE WEDDING INVITATION</p>
             <h1 className="hero-title">Meli<span className="ampersand">&</span><br />Sandi<span className="period">.</span></h1>
             <div className="hero-bottom">
-              <p>Dua keluarga, satu perayaan.<br />Dengan penuh rasa syukur, kami mengundang Anda.</p>
+              <p>Dua keluarga, satu perayaan.<br />Dengan penuh rasa syukur, kami mengundang</p>
               <div className="hero-date">
                 <strong>20</strong>
                 <span>DEC<br/>2026</span>
@@ -302,25 +552,49 @@ function App() {
           <SectionLabel number="04">FIND YOUR WAY</SectionLabel>
           <div className="venue-layout reveal">
             <div className="venue-title">
-              <p className="eyebrow">THE WEDDING VENUE</p>
+              <p className="eyebrow">THE WEDDING PLACE</p>
               <h2>Meet us<br/><em>there.</em></h2>
               <div className="venue-pin">⌖</div>
             </div>
+            
             <div className="venue-info">
               <span className="venue-index">LOCATION / 001</span>
               <h3>Desa Kubang Jaya</h3>
               <p>Jalan Kesehatan,<br/>Gg. Majid Nur Rahman</p>
-              <button className="dark-button" onClick={() => window.open(MAP_URL, "_blank", "noopener,noreferrer")}>OPEN GOOGLE MAPS ↗</button>
-              <button className="text-button" onClick={copyAddress}>{copied ? "ALAMAT TERSALIN ✓" : "SALIN ALAMAT +"}</button>
+              <button className="text-button" onClick={copyAddress} >
+                {copied ? "ALAMAT TERSALIN ✓" : "SALIN ALAMAT +"}
+              </button>
             </div>
           </div>
-          <div className="venue-map-art" aria-hidden="true">
-            <div className="map-grid-lines" />
-            <span className="map-coordinate">00° 00' 00.0" N<br/>100° 00' 00.0" E</span>
-            <span className="map-word">KUBANG<br/>JAYA</span>
-            <span className="map-marker">✳</span>
-            <span className="map-caption">THE PLACE WHERE OUR STORY CONTINUES</span>
-          </div>
+          
+<a
+  className="venue-map-link"
+  href={MAP_URL}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Klik untuk membuka lokasi pernikahan di Google Maps"
+>
+  <div className="venue-map-preview">
+    <iframe
+      src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=18&output=embed`}
+      title="Peta satelit lokasi pernikahan Meli dan Sandi"
+      loading="lazy"
+      referrerPolicy="no-referrer-when-downgrade"
+      tabIndex="-1"
+    />
+
+    <div className="venue-map-overlay">
+      <span className="venue-map-tag">
+        <span>⌖</span> WEDDING LOCATION
+      </span>
+
+      <span className="venue-map-cta">
+        BUKA PETUNJUK ARAH ↗
+      </span>
+    </div>
+  </div>
+</a>
+
         </section>
 
         <section className="families section-pad">
