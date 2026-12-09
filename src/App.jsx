@@ -576,7 +576,7 @@ function App() {
 >
   <div className="venue-map-preview">
     <iframe
-      src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=18&output=embed`}
+      src={`https://maps.google.com/maps?q=${encodeURIComponent(ADDRESS)}&t=k&z=17&output=embed`}
       title="Peta satelit lokasi pernikahan Meli dan Sandi"
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
