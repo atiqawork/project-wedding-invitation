@@ -4,11 +4,6 @@ import "./App.css";
 const EVENT_DATE = new Date("2026-12-20T10:00:00+07:00");
 const MAP_URL = "https://maps.app.goo.gl/BfbcM4bAnDxDKuSP8";
 const ADDRESS = "Rumah Mempelai, Desa Kubang Jaya, Jalan Kesehatan, Gg. Majid Nur Rahman";
-const BANK_NAME = "Bank Syariah Indonesia (BSI)";
-const BANK_ACCOUNT = "-----";
-const BANK_HOLDER = "Meli Rusli";
-const QRIS_IMAGE = "/images/qris.png";
-
 
 function GuestLinkGenerator() {
   const [names, setNames] = useState(() => {
@@ -307,10 +302,10 @@ function Countdown() {
 
 function App() {
   const [opened, setOpened] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [musicOn, setMusicOn] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [activePayment, setActivePayment] = useState("bank");
-  const [accountCopied, setAccountCopied] = useState(false);
   const audioRef = useRef(null);
 
   const guestName = useMemo(() => {
@@ -329,19 +324,42 @@ function App() {
     return () => observer.disconnect();
   }, [opened]);
 
-  const openInvitation = async () => {
-    setOpened(true);
-    window.setTimeout(() => {
-      document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
-    }, 150);
+  const openInvitation = () => {
+    if (loading || opened) return;
+    setLoading(true);
+    setProgress(0);
+
+  // Musik mulai saat tombol undangan diklik
     if (audioRef.current) {
-      try {
-        await audioRef.current.play();
-        setMusicOn(true);
-      } catch {
-        setMusicOn(false);
-      }
+      audioRef.current
+        .play()
+        .then(() => setMusicOn(true))
+        .catch(() => setMusicOn(false));
     }
+
+  // Animasi progress loading
+    let currentProgress = 0;
+
+    const interval = window.setInterval(() => {
+      currentProgress += 2;
+      if (currentProgress >= 100) {
+        currentProgress = 100;
+        window.clearInterval(interval);
+        setProgress(100);
+        window.setTimeout(() => {
+          setLoading(false);
+          setOpened(true);
+
+          window.setTimeout(() => {
+            document
+              .getElementById("home")
+              ?.scrollIntoView({ behavior: "smooth" });
+          }, 150);
+        }, 300);
+      } else {
+        setProgress(currentProgress);
+      }
+    }, 40);
   };
 
   const toggleMusic = async () => {
@@ -366,19 +384,6 @@ function App() {
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       window.prompt("Salin alamat berikut:", ADDRESS);
-    }
-  };
-
-  const copyBankAccount = async () => {
-  try {
-      await navigator.clipboard.writeText(BANK_ACCOUNT);
-      setAccountCopied(true);
-
-      window.setTimeout(() => {
-        setAccountCopied(false);
-      }, 2000);
-    } catch {
-      window.prompt("Salin nomor rekening berikut:", BANK_ACCOUNT);
     }
   };
 
@@ -418,6 +423,38 @@ function App() {
   return (
     <main>
       <audio ref={audioRef} src="/music/wedding-song.mp3" loop preload="none" />
+      {loading && (
+  <div className="loading-screen">
+    <div className="loading-content">
+
+      <div className="loading-ornament">
+        ❧
+      </div>
+
+      <p className="loading-title">
+        MELI & SANDI
+      </p>
+
+      <div className="loading-line">
+        <div
+          className="loading-progress"
+          style={{ width: `${progress}%` }}
+        />
+
+        <span className="loading-diamond">◆</span>
+      </div>
+
+      <p className="loading-percentage">
+        MEMUAT {progress}%
+      </p>
+
+      <span className="loading-subtitle">
+        PLEASE WAIT A MOMENT
+      </span>
+
+    </div>
+  </div>
+)}
 
       {!opened && (
         <div className="cover-screen">
@@ -616,123 +653,14 @@ function App() {
               <span>PIHAK MEMPELAI PRIA</span>
               <p>Geri Destriawan / Mutia Wulandari <small>(Adik / Ipar)</small></p>
               <p>apt. Yulianto, S.Farm / Mardalena <small>(Om / Tante)</small></p>
-              <p>Mardiansyah <small>(Paman) </small></p>
+              <p>Mardiansyah, S.E <small>(Paman) </small></p>
               <p>Metty Yeni / Adiman <small>(Tante / Paman) </small></p>
-              <p>Muhardi / Santi <small>(Paman / Tente) </small></p>
-              <p>Marwan <small>(Paman)</small></p>
+              <p>Santi / Muhardi <small>(Tante / Paman) </small></p>
+              <p>Simar / Marwan <small>(Tante / Paman)</small></p>
+              <p>Mitra Kencana / Lubis <small>(Tante / Paman)</small></p>
             </div>
           </div>
         </section>
-
-<section className="digital-gift section-pad">
-  <SectionLabel number="06">
-    A TOKEN OF LOVE
-  </SectionLabel>
-
-  <div className="gift-heading reveal">
-    <p className="eyebrow">YOUR KINDNESS MEANS A LOT</p>
-
-    <h2>
-      Digital <em>Envelope.</em>
-    </h2>
-
-    <p className="gift-description">
-      Doa restu dan kehadiran Anda merupakan hadiah
-      terindah bagi kami. Namun, apabila berkenan
-      memberikan tanda kasih, dapat melalui:
-    </p>
-
-    <span className="small-rule">✳</span>
-  </div>
-
-  <div className="gift-container reveal">
-
-    {/* PAYMENT TABS */}
-    <div className="gift-tabs">
-      <button
-        className={`gift-tab ${
-          activePayment === "bank" ? "active" : ""
-        }`}
-        onClick={() => setActivePayment("bank")}
-      >
-        <span>▤</span>
-        Transfer Bank
-      </button>
-
-      <button
-        className={`gift-tab ${
-          activePayment === "qris" ? "active" : ""
-        }`}
-        onClick={() => setActivePayment("qris")}
-      >
-        <span>▦</span>
-        QRIS
-      </button>
-    </div>
-
-    {/* BANK TRANSFER */}
-    {activePayment === "bank" && (
-      <div className="gift-card">
-        <div className="gift-card-top">
-          <span className="gift-card-label">
-            TRANSFER REKENING
-          </span>
-          <span className="gift-card-symbol">✳</span>
-        </div>
-
-        <h3>{BANK_NAME}</h3>
-
-        <div className="account-number">
-          {BANK_ACCOUNT}
-        </div>
-
-        <p className="account-holder">
-          A.N. {BANK_HOLDER}
-        </p>
-
-        <button
-          className="gift-copy-button"
-          onClick={copyBankAccount}
-        >
-          <span>▣</span>
-          {accountCopied ? "BERHASIL DISALIN ✓" : "SALIN REKENING"}
-        </button>
-      </div>
-    )}
-
-    {/* QRIS */}
-    {activePayment === "qris" && (
-      <div className="gift-card qris-card">
-        <div className="gift-card-top">
-          <span className="gift-card-label">
-            SCAN TO SEND YOUR GIFT
-          </span>
-          <span className="gift-card-symbol">✳</span>
-        </div>
-
-        <h3>Scan QRIS</h3>
-
-        <div className="qris-frame">
-          <img
-            src={QRIS_IMAGE}
-            alt="QRIS Meli dan Sandi"
-          />
-        </div>
-
-        <p className="qris-caption">
-          Scan kode QR di atas melalui aplikasi
-          pembayaran digital atau mobile banking.
-        </p>
-      </div>
-    )}
-
-  </div>
-
-  <div className="gift-footer reveal">
-    <p>WITH LOVE & GRATITUDE</p>
-    <span>MELI & SANDI · 20 DECEMBER 2026</span>
-  </div>
-</section>
 
         <footer className="closing section-pad">
           <Ornament className="closing-ornament" />
