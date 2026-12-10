@@ -643,9 +643,9 @@ function App() {
           <div className="families-grid reveal">
             <div>
               <span>PIHAK MEMPELAI WANITA</span>
-              <p>Rosmadewi, A.Md Farm / Drs R. Iskandar (Alm) <small>(Kakak / Ipar)</small></p>
+              <p>Rosmadewi, A.Md Farm / Drs R. Iskandar <small>(Kakak / Ipar)</small></p>
               <p>Hendri Miko <small>(Abang)</small> </p>
-              <p>Repi, S.T., M.T / Kris Utomo Panca Aji, S.T (Alm) <small>(Kakak / Ipar)</small></p>
+              <p>Repi, S.T., M.T / Kris Utomo Panca Aji, S.T <small>(Kakak / Ipar)</small></p>
               <p>Yuni Rusli, S.T / Adi Parhadi <small>(Kakak / Ipar)</small></p>
               <p>Herik Rusmana <small>(Adik)</small></p>
             </div>
