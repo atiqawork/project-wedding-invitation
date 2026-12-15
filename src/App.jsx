@@ -69,8 +69,7 @@ function GuestLinkGenerator() {
 
       `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n` +
       `*Assalamu'alaikum Warahmatullahi Wabarakatuh*\n\n` +
-      `Tanpa mengurangi rasa hormat, perkenankan kami menjemput Bapak/Ibu/Saudara/i, 
-        teman sekaligus sahabat, untuk menghadiri walimatul 'ursy putra-putri kami:\n\n` +
+      `Tanpa mengurangi rasa hormat, perkenankan kami menjemput Bapak/Ibu/Saudara/i, teman sekaligus sahabat, untuk menghadiri walimatul 'ursy putra-putri kami:\n\n` +
 
       `*Meli Rusli & Sandi Yudianis Putra*\n` +
       `🗓 Minggu, 20 Desember 2026\n\n` +
