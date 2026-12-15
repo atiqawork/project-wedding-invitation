@@ -63,11 +63,23 @@ function GuestLinkGenerator() {
 
   const shareWhatsApp = (guest) => {
     const message =
-      `Assalamu'alaikum, ${guest.name}.\n\n` +
-      `Dengan penuh kebahagiaan, kami mengundang Anda ` +
-      `untuk menghadiri pernikahan Meli & Sandi.\n\n` +
+      `Kepada Yth.\n` +
+      `Bapak/Ibu/Saudara/i\n` +
+      `*${guest.name}*\n\n` +
+
+      `بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n` +
+      `*Assalamu'alaikum Warahmatullahi Wabarakatuh*\n\n` +
+      `Tanpa mengurangi rasa hormat, perkenankan kami menjemput Bapak/Ibu/Saudara/i, 
+        teman sekaligus sahabat, untuk menghadiri walimatul 'ursy putra-putri kami:\n\n` +
+
+      `*Meli Rusli & Sandi Yudianis Putra*\n` +
+      `🗓 Minggu, 20 Desember 2026\n\n` +
+      `Berikut link kartu penjemputan digital untuk info lengkap acara kami:\n` +
       `${guest.url}\n\n` +
-      `Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.`;
+
+      `Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n` +
+      
+      `*Wassalamu'alaikum Warahmatullahi Wabarakatuh*`;
 
     window.open(
       `https://wa.me/?text=${encodeURIComponent(message)}`,
